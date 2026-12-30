@@ -17,6 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./kt-web-tech
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -40,7 +44,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./kt-web-tech/dist
 
   deploy:
     environment:
